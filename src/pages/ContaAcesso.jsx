@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { API_URL, apiFetch } from '../config/api';
+import { usePaginaPrivada } from '../config/seo';
 
 const inputClasses = 'w-full border border-zinc-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-black';
 
 export default function ContaAcesso({ modo }) {
+  usePaginaPrivada(modo === 'verificar' ? 'Verificar e-mail' : 'Recuperar senha');
   const location = useLocation();
   const token = new URLSearchParams(location.search).get('token') || '';
   const iniciouVerificacao = useRef(false);

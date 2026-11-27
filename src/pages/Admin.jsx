@@ -31,10 +31,12 @@ import {
   FiArrowLeft,
   FiMail
 } from 'react-icons/fi';
+import { usePaginaPrivada } from '../config/seo';
 
 const fetch = apiFetch;
 
 export default function Admin() {
+  usePaginaPrivada('Painel administrativo');
   const TAMANHOS_PADRAO = ["P", "M", "G", "U"];
   const [isVerificando, setIsVerificando] = useState(true);
   const [isMenuAberto, setIsMenuAberto] = useState(false);

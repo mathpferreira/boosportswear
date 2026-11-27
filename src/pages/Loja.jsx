@@ -15,6 +15,7 @@ import {
   obterUsuarioSalvo,
   salvarUsuario,
 } from "../config/api";
+import { NOME_LOJA, aplicarSeo, descricaoDoProduto } from "../config/seo";
 import logo from "../assets/logo.png";
 
 const visaoPelaRota = (pathname = window.location.pathname) => {
@@ -374,7 +375,7 @@ export default function Loja() {
   }, []);
 
   useEffect(() => {
-    const tituloOriginal = 'BOO Sportwear';
+    let tituloOriginal = document.title;
     const mensagens = [
       'Seu look novo te espera!',
       'As novidades chegaram 🛍️',
@@ -391,6 +392,7 @@ export default function Loja() {
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
+        tituloOriginal = document.title;
         trocarTitulo();
         intervalId = window.setInterval(trocarTitulo, 1400);
         return;
@@ -403,17 +405,36 @@ export default function Loja() {
       document.title = tituloOriginal;
     };
 
-    document.title = tituloOriginal;
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       if (intervalId) {
         window.clearInterval(intervalId);
+        document.title = tituloOriginal;
       }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      document.title = tituloOriginal;
     };
   }, []);
+
+  useEffect(() => {
+    if (visaoAtual === 'produto') {
+      if (!produtoSelecionado) return;
+      aplicarSeo({
+        titulo: `${produtoSelecionado.nome} | ${NOME_LOJA}`,
+        descricao: descricaoDoProduto(produtoSelecionado),
+        caminho: `/produto/${slugificarProduto(produtoSelecionado.nome) || 'produto'}--${produtoSelecionado.id}`,
+        imagem: produtoSelecionado.imgUrl,
+        tipo: 'product',
+      });
+      return;
+    }
+    const paginasPrivadas = { carrinho: 'Sacola', conta: 'Minha conta', pedidos: 'Meus pedidos' };
+    if (paginasPrivadas[visaoAtual]) {
+      aplicarSeo({ titulo: `${paginasPrivadas[visaoAtual]} | ${NOME_LOJA}`, noindex: true });
+      return;
+    }
+    aplicarSeo({ caminho: '/' });
+  }, [visaoAtual, produtoSelecionado]);
 
   useEffect(() => {
     const quantidadeCarrinho = carrinho.reduce((acc, item) => acc + Number(item.quantidade || 0), 0);
@@ -1531,7 +1552,7 @@ export default function Loja() {
             <>
               <section className="relative h-[52vh] sm:h-[60vh] md:h-[70vh] bg-zinc-900 flex items-center justify-center text-center text-white px-4 sm:px-6">
                 <div className="max-w-2xl space-y-4 animate-slideUpFade">
-                  <h2 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight uppercase">Performance & Estilo</h2>
+                  <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight uppercase">Performance & Estilo<span className="sr-only"> — moda fitness BOO Sportwear</span></h1>
                 </div>
               </section>
 
@@ -1609,7 +1630,7 @@ export default function Loja() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1">{produtoSelecionado.categoria}</p>
-                      <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-wider">{produtoSelecionado.nome}</h3>
+                      <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-wider">{produtoSelecionado.nome}</h1>
                       <p className="text-xl sm:text-2xl font-bold text-zinc-900 mt-2">R$ {Number(produtoSelecionado.preco).toFixed(2).replace('.', ',')}</p>
                       {produtoSelecionado.descricao && (
                         <p className="mt-4 whitespace-pre-line text-sm leading-6 text-zinc-600">

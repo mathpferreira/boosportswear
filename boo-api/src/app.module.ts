@@ -12,6 +12,7 @@ import { CuponsModule } from './cupons/cupons.module';
 import { FreteModule } from './frete/frete.module';
 import { PagamentosModule } from './pagamentos/pagamentos.module';
 import { EmailsModule } from './emails/emails.module';
+import { SeoModule } from './seo/seo.module';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { PrismaModule } from '../prisma/prisma.module';
@@ -40,6 +41,7 @@ import { AuditInterceptor } from './audit/audit.interceptor';
     FreteModule,
     PagamentosModule,
     EmailsModule,
+    SeoModule,
   ],
   controllers: [AppController],
   providers: [

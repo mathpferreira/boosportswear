@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /carrinho
+Disallow: /minha-conta
+Disallow: /meus-pedidos
+Disallow: /login
+Disallow: /registro
+Disallow: /verificar-email
+Disallow: /esqueci-senha
+Disallow: /redefinir-senha
+Allow: /api/seo/
+
+Sitemap: https://boosportwear.com/sitemap.xml

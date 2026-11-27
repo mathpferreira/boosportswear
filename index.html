@@ -3,44 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>BOO Sportswear</title>
-    <meta
-      name="description"
-      content="BOO Sportswear — e-commerce de moda esportiva com experiência de compra, conta do cliente, pedidos, frete e pagamentos."
-    />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="robots" content="index, follow" />
-
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#18181b" />
+    <!-- O bloco entre os marcadores seo é substituído pelo servidor nas páginas de produto (boo-api/src/seo). -->
+    <!--seo:inicio-->
+    <title>BOO Sportwear | Moda fitness com performance e estilo</title>
+    <meta name="description" content="Moda fitness BOO Sportwear: conjuntos, macaquinhos e jaquetas que unem performance e estilo. Compre online com envio para todo o Brasil." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://boosportwear.com/" />
-
-    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BOO Sportwear" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="BOO Sportswear" />
-    <meta property="og:title" content="BOO Sportswear" />
-    <meta
-      property="og:description"
-      content="Moda esportiva, produtos, pedidos, frete e pagamentos em uma experiência de e-commerce completa."
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BOO Sportwear | Moda fitness com performance e estilo" />
+    <meta property="og:description" content="Moda fitness BOO Sportwear: conjuntos, macaquinhos e jaquetas que unem performance e estilo. Compre online com envio para todo o Brasil." />
     <meta property="og:url" content="https://boosportwear.com/" />
+    <meta property="og:image" content="https://boosportwear.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BOO Sportwear | Moda fitness com performance e estilo" />
+    <meta name="twitter:description" content="Moda fitness BOO Sportwear: conjuntos, macaquinhos e jaquetas que unem performance e estilo. Compre online com envio para todo o Brasil." />
+    <meta name="twitter:image" content="https://boosportwear.com/og-image.jpg" />
+    <!--seo:fim-->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://boosportwear.com/#organizacao",
+            "name": "BOO Sportwear",
+            "url": "https://boosportwear.com/",
+            "logo": "https://boosportwear.com/logo.JPG",
+            "sameAs": ["https://www.instagram.com/boosportwear"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://boosportwear.com/#site",
+            "name": "BOO Sportwear",
+            "url": "https://boosportwear.com/",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://boosportwear.com/#organizacao" }
+          }
+        ]
+      }
+    </script>
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="BOO Sportswear" />
-    <meta
-      name="twitter:description"
-      content="E-commerce de moda esportiva desenvolvido como uma plataforma full stack."
-    />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Urbanist:wght@100;200;300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Urbanist:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>BOO Sportwear: moda fitness com performance e estilo. Ative o JavaScript para navegar pela loja.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

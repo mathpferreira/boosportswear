@@ -8,8 +8,10 @@ import {
   limparTokensLegados,
   salvarUsuario,
 } from '../config/api';
+import { usePaginaPrivada } from '../config/seo';
 
 export default function Login({ initialMode = 'login' }) {
+  usePaginaPrivada(initialMode === 'register' ? 'Criar conta' : 'Entrar');
   const [modoCadastro, setModoCadastro] = useState(initialMode === 'register');
   const [formData, setFormData] = useState({ nome: '', email: '', senha: '' });
   const [aceitouTermos, setAceitouTermos] = useState(false);
