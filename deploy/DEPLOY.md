@@ -106,6 +106,7 @@ significa que o processo antigo ainda esta atendendo a porta `3000`.
 
 ```bash
 cp deploy/nginx/boosportwear.com.conf /etc/nginx/sites-available/boosportwear.com
+cp deploy/nginx/cloudflare-realip.conf /etc/nginx/conf.d/cloudflare-realip.conf
 nginx -t
 systemctl reload nginx
 
@@ -116,6 +117,10 @@ systemctl enable --now boo-backup.timer
 systemctl start boo-backup.service
 systemctl status boo-backup.timer --no-pager
 ```
+
+O site fica atras do Cloudflare. `cloudflare-realip.conf` faz o nginx, o rate limit e a API enxergarem o IP real do visitante; revise as faixas em https://www.cloudflare.com/ips quando o Cloudflare anunciar mudancas.
+
+O SEO depende de duas rotas do nginx que chamam a API: `/sitemap.xml` e `/produto/*` (meta tags por produto). Depois do deploy, confira `curl -s https://boosportwear.com/sitemap.xml | head`.
 
 Mantenha tambem uma copia criptografada dos backups fora da VPS. Backup no mesmo disco nao protege contra perda total do servidor.
 
